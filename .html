@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Финансы без рибы — BAKAI Islam</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+body{
+  background-color:#0c1712;
+  font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  padding:16px;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;
+}
+.shell{width:100%;max-width:760px;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;
+  background:#0f1f18;border:1px solid #1d3b2e;}
+@media (max-width:640px){body{padding:8px}.shell{border-radius:24px}}
+::-webkit-scrollbar{display:none}
+
+.topbar{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #1d3b2e;position:sticky;top:0;z-index:20;background:rgba(15,31,24,.85);backdrop-filter:blur(12px)}
+.event-badge{border:1px solid rgba(47,191,103,.25);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;
+  color:#37c46f;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:7px}
+.badge-dot{width:6px;height:6px;background:#37c46f;border-radius:50%;box-shadow:0 0 8px #37c46f;animation:pulse 2s infinite}
+@keyframes pulse{0%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+.event-date{font-size:12px;font-weight:600;color:#6f9486;text-transform:uppercase;letter-spacing:.5px}
+
+.hero{padding:28px 24px 6px}
+.hero-eyebrow{font-size:12px;font-weight:800;color:#cbab73;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.hero-title{font-size:30px;font-weight:900;color:#f1f7f3;line-height:1.08;letter-spacing:-.5px;margin-bottom:14px}
+.hero-title span{color:#37c46f}
+.hero-sub{font-size:15px;color:#8aa99c;line-height:1.6;margin-bottom:6px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.trust span{font-size:12px;font-weight:600;color:#cde0d7;background:#14271e;border:1px solid #244034;padding:7px 12px;border-radius:99px}
+@media(max-width:640px){.hero{padding:22px 16px 4px}.hero-title{font-size:25px}}
+
+.steps{display:flex;align-items:center;gap:8px;margin:22px 24px;background:rgba(20,39,30,.5);border:1px solid #1d3b2e;border-radius:16px;padding:12px 16px}
+.step{display:flex;align-items:center;gap:8px;flex:1;min-width:90px}
+.step-num{width:22px;height:22px;border-radius:50%;background:#2fbf67;color:#04190f;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-text{font-size:11px;font-weight:700;color:#7a9c8d;text-transform:uppercase}
+.step-sep{width:1px;height:22px;background:#244034;margin:0 2px}
+@media(max-width:640px){.steps{flex-direction:column;align-items:stretch;gap:10px;margin:0 16px 18px}.step-sep{display:none}.step{width:100%}}
+
+.page{display:none;flex-direction:column}
+.page.active{display:flex;animation:slideIn .3s cubic-bezier(.16,1,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.section{padding:4px 24px 32px}
+@media(max-width:640px){.section{padding:4px 16px 24px}}
+.sec-eyebrow{font-size:12px;font-weight:800;color:#37c46f;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.sec-title{font-size:22px;font-weight:900;color:#f1f7f3;margin-bottom:22px}
+
+.role-btn{width:100%;background:rgba(20,39,30,.4);border:1px solid #1d3b2e;border-radius:18px;padding:20px;display:flex;align-items:center;gap:16px;cursor:pointer;text-align:left;margin-bottom:14px;transition:.18s;font-family:inherit}
+.role-btn:hover{border-color:#2fbf67;background:rgba(47,191,103,.06);transform:scale(1.01)}
+.role-icon{width:50px;height:50px;border-radius:14px;background:rgba(47,191,103,.1);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.role-name{font-weight:800;font-size:17px;color:#f1f7f3;margin-bottom:3px}
+.role-desc{font-size:13.5px;color:#7a9c8d}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.fgroup{display:flex;flex-direction:column;margin-bottom:14px}
+.fgroup label{font-size:12px;font-weight:700;color:#7a9c8d;margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px}
+.fgroup label .req{color:#ef6b6b}
+.fgroup label .opt{color:#4f6b5f}
+.finput{width:100%;background:#14271e;border:1px solid #2a4a3a;border-radius:13px;padding:14px 16px;font-size:16px;font-weight:500;color:#f1f7f3;outline:none;transition:.2s;box-sizing:border-box;font-family:inherit}
+.finput::placeholder{color:#4f6b5f}
+.finput:focus{border-color:#2fbf67;background:#0e1f17;box-shadow:0 0 0 4px rgba(47,191,103,.13)}
+select.finput{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234f6b5f'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;appearance:none}
+
+.note{display:flex;align-items:flex-start;gap:12px;background:rgba(20,39,30,.5);border:1px solid #1d3b2e;border-radius:13px;padding:14px 16px;margin:14px 0}
+.note .ic{font-size:16px;margin-top:1px}
+.note span{font-size:12px;color:#8aa99c;line-height:1.6;font-weight:500}
+
+.btn-submit{width:100%;background:#2fbf67;color:#04190f;font-weight:800;font-size:17px;border:none;border-radius:15px;padding:17px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 0;font-family:inherit;box-shadow:0 10px 22px -12px rgba(47,191,103,.6)}
+.btn-submit:hover{background:#3ad176;transform:translateY(-2px)}
+.btn-submit:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+.thinking{min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:40px 24px;text-align:center}
+.ring{width:64px;height:64px;border:4px solid #1d3b2e;border-top-color:#2fbf67;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.thinking-text{font-size:18px;font-weight:800;color:#f1f7f3}
+.thinking-sub{font-size:13.5px;color:#7a9c8d;max-width:320px;line-height:1.6;margin-top:6px}
+
+.result-page{padding:22px;display:flex;flex-direction:column;gap:16px}
+.result-hdr{background:rgba(47,191,103,.06);border:1px solid rgba(47,191,103,.18);border-radius:22px;padding:22px}
+.result-tag{font-size:13px;font-weight:800;color:#37c46f;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.result-title{font-size:23px;font-weight:900;color:#f1f7f3;line-height:1.2;margin-bottom:8px}
+.result-insight{font-size:14px;color:#8aa99c;line-height:1.6}
+
+.pcard{background:#14271e;border:1px solid #2a4a3a;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pcard.top{border:1.5px solid #2fbf67}
+.pstripe{height:4px;width:100%}
+.pbody{padding:20px}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:12px;flex-wrap:wrap}
+.ptag{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.ptitle{font-weight:800;font-size:18px;color:#f1f7f3}
+.pval{font-size:26px;font-weight:900;line-height:1;text-align:right}
+.plbl{font-size:11px;font-weight:800;color:#6f9486;text-transform:uppercase;margin-top:6px;text-align:right}
+.pdesc{font-size:14px;color:#8aa99c;line-height:1.65;margin-bottom:16px}
+.mrow{display:flex;background:rgba(8,20,14,.5);border:1px solid #2a4a3a;border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.mcell{flex:1;padding:12px 6px;text-align:center;border-right:1px solid #2a4a3a;min-width:78px}
+.mcell:last-child{border-right:none}
+.mv{font-size:14px;font-weight:800}
+.ml{font-size:11px;font-weight:800;color:#4f6b5f;text-transform:uppercase;margin-top:2px}
+
+.ok-page{padding:48px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ok-circle{width:92px;height:92px;background:rgba(47,191,103,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:26px;box-shadow:0 0 40px rgba(47,191,103,.2)}
+.ok-h{font-size:28px;font-weight:900;color:#f1f7f3;margin-bottom:12px}
+.ok-p{font-size:16px;color:#8aa99c;line-height:1.75;margin-bottom:26px;max-width:340px}
+.ok-warn{width:100%;background:rgba(203,171,115,.06);border:1px solid rgba(203,171,115,.2);border-radius:16px;padding:16px;text-align:left;margin-bottom:16px;display:flex;gap:14px;align-items:flex-start}
+.ok-warn .ic{font-size:20px;flex-shrink:0;margin-top:1px}
+.ok-warn-title{font-weight:800;font-size:13px;color:#cbab73;margin-bottom:4px}
+.ok-warn-text{font-size:13.5px;color:rgba(203,171,115,.75);line-height:1.55}
+.ok-card{width:100%;background:#14271e;border-top:4px solid #2fbf67;border-radius:16px;padding:18px;text-align:left}
+.ok-ctag{font-size:12px;font-weight:800;color:#37c46f;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.ok-ctitle{font-weight:800;font-size:16px;color:#f1f7f3;margin-bottom:6px}
+.ok-csub{font-size:12.5px;color:#6f9486;font-weight:500}
+
+footer{padding:22px;text-align:center;border-top:1px solid #1d3b2e}
+footer p{font-size:12px;color:#4f6b5f;font-weight:600;line-height:1.6;margin:0}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="topbar">
+    <div class="event-badge"><span class="badge-dot"></span>BAKAI Islam</div>
+    <div class="event-date">Финансы без рибы</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Финансовые решения по нормам Шариата</div>
+    <h1 class="hero-title">Финансирование <span>без рибы</span> — подберём прямо сейчас</h1>
+    <p class="hero-sub">Расскажите о задаче — мы подберём решение под вас за минуту.</p>
+    <div class="trust"><span>Без процентов</span><span>Без скрытых начислений</span><span>Одобрено Шариатским Советом</span></div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-text">Расскажите</div></div>
+    <div class="step-sep"></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Подбор</div></div>
+    <div class="step-sep"></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text">Специалист</div></div>
+  </div>
+
+  <!-- ROLE -->
+  <div class="page active" id="p-role">
+    <div class="section">
+      <div class="sec-eyebrow">Расскажите о себе</div>
+      <div class="sec-title">Кто вы?</div>
+      <button class="role-btn" onclick="setRole('owner')">
+        <div class="role-icon">💼</div>
+        <div><div class="role-name">Владелец / Директор</div><div class="role-desc">Финансирование для бизнеса и личных целей</div></div>
+      </button>
+      <button class="role-btn" onclick="setRole('employee')">
+        <div class="role-icon" style="background:rgba(203,171,115,.12)">👤</div>
+        <div><div class="role-name">Частное лицо</div><div class="role-desc">Личные решения без рибы</div></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- OWNER FORM -->
+  <div class="page" id="p-form-owner">
+    <div class="section">
+      <div class="sec-eyebrow">Расскажите о задаче</div>
+      <div class="sec-title">Что хотите профинансировать?</div>
+      <div class="row2">
+        <div class="fgroup"><label>ФИО <span class="req">*</span></label><input class="finput" id="o-name" oninput="checkOwner()" placeholder="Ваше ФИО" type="text"></div>
+        <div class="fgroup"><label>Телефон <span class="req">*</span></label><input class="finput" id="o-phone" oninput="maskPhone(this);checkOwner()" placeholder="+996 (___) __-__-__" type="tel"></div>
+      </div>
+      <div class="row2">
+        <div class="fgroup"><label>Компания / ИП <span class="req">*</span></label><input class="finput" id="o-company" placeholder="ОсОО «Мой бизнес»" type="text"></div>
+        <div class="fgroup"><label>Сфера <span class="opt">(необяз.)</span></label>
+          <select class="finput" id="o-sphere"><option value="">— выберите —</option><option>Торговля / Ритейл</option><option>Производство</option><option>Общепит / HoReCa</option><option>Услуги</option><option>Строительство</option><option>IT / Технологии</option><option>Другое</option></select>
+        </div>
+      </div>
+      <div class="fgroup"><label>Что профинансировать <span class="req">*</span></label>
+        <select class="finput" id="o-goal" onchange="toggleAmount('o')"><option value="">— выберите —</option>
+          <option value="goods">Техника / товары</option>
+          <option value="equip">Оборудование / закупка</option>
+          <option value="daily">Ремонт / повседневное</option>
+          <option value="auto">Авто</option>
+          <option value="home">Жильё</option>
+        </select>
+      </div>
+      <div class="fgroup" id="o-amount-grp"><label>Нужная сумма <span class="opt">(необяз.)</span></label>
+        <select class="finput" id="o-amount"><option value="">— выберите —</option>
+          <option value="200000">до 200 000 сом</option>
+          <option value="500000">200К – 500К сом</option>
+          <option value="1000000">500К – 1 млн сом</option>
+          <option value="7000000">1 – 7 млн сом</option>
+          <option value="99000000">более 7 млн сом</option>
+        </select>
+      </div>
+      <div class="fgroup"><label>Связаться через</label>
+        <select class="finput" id="o-contact"><option>Телефон</option><option>WhatsApp</option><option>Telegram</option></select>
+      </div>
+      <div class="note"><span class="ic">☪️</span><span>Все решения — по нормам Шариата, без процентов и скрытых начислений. Специалист Bakai свяжется с вами и оформит без визита в офис.</span></div>
+      <button class="btn-submit" id="ownerSubmit" disabled onclick="submitForm('owner')">Подобрать решение →</button>
+    </div>
+  </div>
+
+  <!-- EMPLOYEE FORM -->
+  <div class="page" id="p-form-employee">
+    <div class="section">
+      <div class="sec-eyebrow">Расскажите о себе</div>
+      <div class="sec-title">Что хотите профинансировать?</div>
+      <div class="row2">
+        <div class="fgroup"><label>Имя <span class="req">*</span></label><input class="finput" id="e-name" oninput="checkEmployee()" placeholder="Ваше имя" type="text"></div>
+        <div class="fgroup"><label>Телефон <span class="req">*</span></label><input class="finput" id="e-phone" oninput="maskPhone(this);checkEmployee()" placeholder="+996 (___) __-__-__" type="tel"></div>
+      </div>
+      <div class="fgroup"><label>Что профинансировать <span class="req">*</span></label>
+        <select class="finput" id="e-goal" onchange="toggleAmount('e')"><option value="">— выберите —</option>
+          <option value="goods">Техника / товары</option>
+          <option value="daily">Ремонт / повседневное</option>
+          <option value="auto">Авто</option>
+          <option value="home">Жильё</option>
+        </select>
+      </div>
+      <div class="fgroup" id="e-amount-grp"><label>Нужная сумма <span class="opt">(необяз.)</span></label>
+        <select class="finput" id="e-amount"><option value="">— выберите —</option>
+          <option value="200000">до 200 000 сом</option>
+          <option value="500000">200К – 500К сом</option>
+          <option value="1000000">500К – 1 млн сом</option>
+        </select>
+      </div>
+      <div class="fgroup"><label>Связаться через</label>
+        <select class="finput" id="e-contact"><option>Телефон</option><option>WhatsApp</option><option>Telegram</option></select>
+      </div>
+      <div class="note"><span class="ic">☪️</span><span>Все решения — по нормам Шариата. Специалист Bakai свяжется с вами в ближайшее время.</span></div>
+      <button class="btn-submit" id="employeeSubmit" disabled onclick="submitForm('employee')">Подобрать решение →</button>
+    </div>
+  </div>
+
+  <!-- THINKING -->
+  <div class="page" id="p-thinking">
+    <div class="thinking">
+      <div class="ring"></div>
+      <div>
+        <div class="thinking-text" id="thinkText">Анализируем вашу задачу…</div>
+        <div class="thinking-sub" id="thinkSub">Подбираем решение по нормам Шариата</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="page" id="p-result">
+    <div class="result-page">
+      <div class="result-hdr">
+        <div class="result-tag">Персональный подбор</div>
+        <div class="result-title" id="resultTitle">Ваше решение</div>
+        <div class="result-insight" id="resultInsight"></div>
+      </div>
+      <div id="productCards"></div>
+      <button class="btn-submit" id="applyBtn" onclick="applyApplication()">Оформить заявку →</button>
+    </div>
+  </div>
+
+  <!-- OK -->
+  <div class="page" id="p-ok">
+    <div class="ok-page">
+      <div class="ok-circle">✅</div>
+      <div class="ok-h">Заявка принята!</div>
+      <div class="ok-p">Специалист Bakai свяжется с вами в ближайшее время и оформит финансирование по нормам Шариата.</div>
+      <div class="ok-warn"><span class="ic">🕐</span><div><div class="ok-warn-title">Можете не отвлекаться</div><div class="ok-warn-text">Специалист сам выйдет на связь или подойдёт к вам на мероприятии.</div></div></div>
+      <div class="ok-card"><div class="ok-ctag">Ваша заявка</div><div class="ok-ctitle" id="okProduct">—</div><div class="ok-csub" id="okContact">—</div></div>
+    </div>
+  </div>
+
+  <footer><p>© 2026 BAKAI Islam · Финансы по нормам Шариата<br>КРУБ лиц. 043/1 · Лиц. НБКР 043/1</p></footer>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+const TG_TOKEN = '8788579701:AAE6XGoE0wGBq6B6RQlpz3IAkSCsVZpPxkM'; // бот уведомлений
+const TG_CHAT  = '-5285795022';                                    // чат менеджеров
+const WEB_URL  = '';        // URL Apps Script (BigQuery). Впиши после деплоя под этот ивент
+const PREFIX   = 'ISL';     // префикс лида
+const EVENT    = 'Финансы без рибы';
+
+/* ===== КАТАЛОГ (вариант Б) ===== */
+const P = {
+  dostupnaya:{key:'dostupnaya',islamic:true,tag:'☪️ Мурабаха',title:'Доступная мурабаха',val:'200к',lbl:'сом · без поручит.',color:'#37c46f',desc:'Финансирование товаров у партнёров BAKAI Islam без рибы. Без поручительства, прозрачные условия.',metrics:[{v:'до 200к',l:'сом'},{v:'до 24 мес',l:'срок'},{v:'от 13,5%',l:'наценка'}]},
+  rassrochka:{key:'rassrochka',islamic:true,tag:'☪️ Мурабаха',title:'Любые товары в рассрочку',val:'500к',lbl:'сом · рассрочка',color:'#37c46f',desc:'Техника, мебель, электроника через партнёрскую сеть BAKAI Islam. Без рибы.',metrics:[{v:'до 500к',l:'сом'},{v:'до 24 мес',l:'срок'},{v:'от 13,5%',l:'наценка'}]},
+  express:{key:'express',islamic:true,tag:'☪️ Мурабаха',title:'Мурабаха Экспресс',val:'1 млн',lbl:'сом · быстро',color:'#37c46f',desc:'Быстрое исламское финансирование на технику, ремонт, стройматериалы и повседневные цели.',metrics:[{v:'до 1 млн',l:'сом'},{v:'до 36 мес',l:'срок'},{v:'от 13%',l:'наценка'}]},
+  auto:{key:'auto',islamic:true,tag:'☪️ Мурабаха',title:'Мурабаха Авто',val:'7 млн',lbl:'сом · авто',color:'#37c46f',desc:'Новое или подержанное авто по нормам Шариата, включая электромобили.',metrics:[{v:'до 7 млн',l:'сом'},{v:'до 60 мес',l:'срок'},{v:'от 9,5%',l:'наценка'}]},
+  ipoteka:{key:'ipoteka',islamic:true,tag:'☪️ Мурабаха',title:'Мурабаха Ипотека',val:'50 млн',lbl:'сом · жильё',color:'#37c46f',desc:'Жильё по исламским принципам без процентного кредита. Прозрачные условия на весь срок.',metrics:[{v:'до 50 млн',l:'сом'},{v:'до 12 лет',l:'срок'},{v:'от 9,5%',l:'наценка'}]},
+  account:{key:'account',islamic:false,service:true,tag:'🏢 Услуга',title:'Расчётный счёт Бизнес',val:'0 сом',lbl:'обслуживание',color:'#cbab73',desc:'Открытие онлайн за 10 минут. Бесплатное обслуживание в первый год.',metrics:[{v:'10 мин',l:'открытие'},{v:'0 сом',l:'1-й год'},{v:'24/7',l:'доступ'}]},
+  acquiring:{key:'acquiring',islamic:false,service:true,tag:'🏢 Услуга',title:'Эквайринг',val:'+30%',lbl:'к выручке',color:'#cbab73',desc:'Приём оплаты картами — рост выручки на 20–30%. Подключение за 1 день.',metrics:[{v:'1 день',l:'подключ.'},{v:'карты',l:'приём'},{v:'POS',l:'есть'}]},
+  business_credit:{key:'business_credit',islamic:false,interest:true,tag:'💰 Процентный',title:'Бизнес-кредит',val:'135 млн',lbl:'сом · крупное',color:'#e0a865',desc:'Для крупного финансирования сверх лимитов мурабахи — флагман МСБ.',metrics:[{v:'до 135 млн',l:'сом'},{v:'крупное',l:'финанс.'},{v:'%',l:'ставка'}]}
+};
+
+const GOAL_LABELS={home:'Жильё',auto:'Авто',goods:'Техника / товары',daily:'Ремонт / повседневное',equip:'Оборудование / закупка'};
+const INSIGHTS={
+  home:'Жильё без процентного кредита — по нормам Шариата.',
+  auto:'Авто по исламским принципам — наценка от 9,5%, включая электромобили.',
+  goods:'Финансирование товаров без рибы — через партнёрскую сеть BAKAI Islam.',
+  daily:'Быстрое исламское финансирование повседневных целей без скрытых начислений.',
+  equip:'Финансирование для бизнеса без рибы. При крупных суммах подберём оптимальное решение.'
+};
+
+let _role='',_recs=[],_payload={},_leadId='';
+
+/* ===== NAV ===== */
+function toPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelector('.shell').scrollIntoView({block:'start'})}
+function setRole(r){_role=r;toPage(r==='owner'?'p-form-owner':'p-form-employee')}
+function g(id){const el=document.getElementById(id);return el?el.value.trim():''}
+
+function toggleAmount(pfx){
+  const goal=g(pfx+'-goal'); const grp=document.getElementById(pfx+'-amount-grp');
+  grp.style.display=(goal==='home'||goal==='auto')?'none':'flex';
+}
+
+function maskPhone(el){
+  let d=el.value.replace(/\D/g,'');if(d.startsWith('996'))d=d.slice(3);d=d.slice(0,9);
+  let o='+996';if(d.length>0)o+=' ('+d.slice(0,3);if(d.length>=3)o+=') '+d.slice(3,5);if(d.length>=5)o+='-'+d.slice(5,7);if(d.length>=7)o+='-'+d.slice(7,9);
+  el.value=o;el.dataset.raw='+996'+d;
+}
+function phoneOk(id){const el=document.getElementById(id);return (el.dataset.raw||'').replace(/\D/g,'').length===12}
+function checkOwner(){document.getElementById('ownerSubmit').disabled=!(g('o-name').length>=2&&phoneOk('o-phone'))}
+function checkEmployee(){document.getElementById('employeeSubmit').disabled=!(g('e-name').length>=2&&phoneOk('e-phone'))}
+
+/* ===== ДВИЖОК (вариант Б) ===== */
+function getRecs(role,goal,sum){
+  let keys=[];
+  switch(goal){
+    case 'home':keys=['ipoteka','auto'];break;
+    case 'auto':keys=['auto','express','dostupnaya'];break;
+    case 'goods':
+      if(sum&&sum<=200000)keys=['dostupnaya','express','rassrochka'];
+      else if(sum&&sum<=500000)keys=['rassrochka','express','dostupnaya'];
+      else keys=['express','rassrochka','dostupnaya'];break;
+    case 'daily':keys=['express','rassrochka','dostupnaya'];break;
+    case 'equip':
+      if(sum&&sum<=500000)keys=['rassrochka','dostupnaya','acquiring'];
+      else if(sum&&sum<=1000000)keys=['express','rassrochka','acquiring'];
+      else keys=['express','acquiring','business_credit'];break;
+    default:keys=['express','rassrochka','dostupnaya'];
+  }
+  if(role==='owner'&&keys.length<3&&!keys.some(k=>P[k].service))keys.push('account');
+  if(role!=='owner')keys=keys.filter(k=>!P[k].interest);
+  return [...new Set(keys)].slice(0,3).map(k=>P[k]);
+}
+
+function leadId(){return PREFIX+'-'+Date.now().toString(36).toUpperCase()}
+
+/* ===== ОТПРАВКА ===== */
+function fmtSum(n){return n?Number(n).toLocaleString('ru-RU')+' сом':'—';}
+
+function sendTelegram(isFinal){
+  if(!TG_TOKEN||!TG_CHAT)return;
+  const pr=_role==='owner'?'🔴 Владелец':'🟢 Розница';
+  const header=isFinal?'✅ <b>ОФОРМИЛ ЗАЯВКУ — '+EVENT+'</b>':'📋 <b>Анкета заполнена — '+EVENT+'</b>';
+  const products=_recs.map(p=>'• '+p.title).join('\n');
+  let msg=header+'\n';
+  msg+='🆔 <code>'+_leadId+'</code>\n\n';
+  msg+='👤 <b>'+_payload.name+'</b>\n';
+  msg+='📞 <a href="tel:'+_payload.phone+'">'+_payload.phone+'</a>\n';
+  msg+='🏷 '+pr+'\n';
+  if(_role==='owner'){
+    msg+='🏢 '+(_payload.company||'—')+'\n';
+    if(_payload.sphere)msg+='📊 Сфера: '+_payload.sphere+'\n';
+  }
+  msg+='🎯 Цель: '+(_payload.goal||'—')+'\n';
+  msg+='💰 Сумма: '+fmtSum(_payload.amount)+'\n';
+  msg+='☪️ Без рибы (Шариат)\n\n';
+  msg+='📦 Подбор:\n'+products+'\n';
+  msg+='📲 Связь: '+(_payload.contact||'—');
+  fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendMessage',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:TG_CHAT,text:msg,parse_mode:'HTML',disable_web_page_preview:true})
+  }).catch(()=>{});
+}
+
+function sendBigQuery(isFinal){
+  if(!WEB_URL)return;
+  fetch(WEB_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      ..._payload,
+      leadId:_leadId,
+      role:_role,
+      status:isFinal?'Confirmed':'Draft',
+      recommendations:_recs.map(p=>p.title),
+      timestamp:new Date().toISOString()
+    })
+  }).catch(()=>{});
+}
+
+function notify(isFinal){
+  sendTelegram(isFinal); // уведомление в группу (на сабмите и на заявке)
+  sendBigQuery(isFinal); // запись в BigQuery, когда задан WEB_URL
+}
+
+function submitForm(role){
+  _leadId=leadId();
+  const goal=role==='owner'?g('o-goal'):g('e-goal');
+  const sum=parseInt((role==='owner'?g('o-amount'):g('e-amount'))||'0',10)||null;
+  _payload=role==='owner'
+    ?{name:g('o-name'),phone:document.getElementById('o-phone').dataset.raw||g('o-phone'),company:g('o-company'),sphere:g('o-sphere'),goal:GOAL_LABELS[goal]||'',turnover:'',amount:sum,contact:g('o-contact'),isIslam:true,interest:''}
+    :{name:g('e-name'),phone:document.getElementById('e-phone').dataset.raw||g('e-phone'),company:'',sphere:'',goal:GOAL_LABELS[goal]||'',turnover:'',amount:sum,contact:g('e-contact'),isIslam:true,interest:''};
+
+  _recs=getRecs(role,goal,sum);
+  toPage('p-thinking');
+  notify(false); // анкета заполнена
+
+  const first=_payload.name.split(' ')[0];
+  const steps=[
+    {t:'Анализируем вашу задачу…',s:(GOAL_LABELS[goal]||'финансирование')+' по нормам Шариата'},
+    {t:'Подбираем решение без рибы…',s:'Сверяем с условиями BAKAI Islam'},
+    {t:'Формируем предложение для вас…',s:first?('Готовим персональный подбор, '+first):'Готовим персональный подбор'}
+  ];
+  let i=0;
+  const tick=()=>{document.getElementById('thinkText').textContent=steps[i].t;document.getElementById('thinkSub').textContent=steps[i].s;i++;};
+  tick();
+  const iv=setInterval(()=>{
+    if(i>=steps.length){clearInterval(iv);setTimeout(showResult,500);return;}
+    tick();
+  },900);
+}
+
+function showResult(){
+  const first=_payload.name.split(' ')[0];
+  document.getElementById('resultTitle').textContent='Ваше решение'+(first?', '+first:'');
+  const goalKey=Object.keys(GOAL_LABELS).find(k=>GOAL_LABELS[k]===_payload.goal);
+  document.getElementById('resultInsight').textContent=INSIGHTS[goalKey]||INSIGHTS.daily;
+  document.getElementById('productCards').innerHTML=_recs.map((p,i)=>`
+    <div class="pcard${i===0?' top':''}" style="margin-bottom:14px">
+      <div class="pstripe" style="background:${p.color}"></div>
+      <div class="pbody">
+        <div class="ptop">
+          <div><div class="ptag" style="color:${p.color}">${p.tag}</div><div class="ptitle">${p.title}</div></div>
+          <div><div class="pval" style="color:${p.color}">${p.val}</div><div class="plbl">${p.lbl}</div></div>
+        </div>
+        <div class="pdesc">${p.desc}</div>
+        <div class="mrow">${p.metrics.map(m=>`<div class="mcell"><div class="mv" style="color:${p.color}">${m.v}</div><div class="ml">${m.l}</div></div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+  toPage('p-result');
+}
+
+function applyApplication(){
+  const b=document.getElementById('applyBtn');b.disabled=true;b.textContent='Обработка…';
+  document.getElementById('okProduct').textContent=_recs[0]?_recs[0].title:'—';
+  document.getElementById('okContact').textContent=_payload.name+' · '+_payload.phone;
+  notify(true); // оформил заявку
+  setTimeout(()=>toPage('p-ok'),900);
+}
+</script>
+</body>
+</html>
